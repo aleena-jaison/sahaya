@@ -1,100 +1,90 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Mic, Languages, ClipboardCheck } from "lucide-react";
 
-export default function Home() {
+export default function LandingPage() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+    <div className="flex flex-col min-h-screen bg-slate-50">
+      {/* Header / Navbar */}
+      <header className="border-b border-slate-100 bg-white/80 backdrop-blur-md sticky top-0 z-50">
+        <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+          <div className="flex items-center space-x-2">
+            <span className="text-xl font-black text-teal-600 tracking-tight">Sahaya</span>
+            <span className="text-xs font-semibold bg-teal-50 text-teal-700 px-2.5 py-0.5 rounded-full border border-teal-100">
+              സഹായ
+            </span>
+          </div>
+          <Link
+            href="/record"
+            className="text-sm font-semibold text-teal-600 hover:text-teal-700 transition-colors"
+          >
+            Go to App
+          </Link>
+        </div>
+      </header>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      {/* Main Container */}
+      <main className="flex-1 flex flex-col justify-center max-w-5xl mx-auto px-6 py-12 md:py-20 w-full">
+        {/* Hero Section */}
+        <div className="text-center max-w-3xl mx-auto space-y-6 mb-16 md:mb-24">
+          <h1 className="text-5xl md:text-6xl font-black tracking-tight text-slate-900 leading-[1.15]">
+            Sahaya <span className="text-teal-600 font-normal block md:inline font-mono text-3xl md:text-5xl ml-1 text-teal-500">സഹായ</span>
+          </h1>
+          <p className="text-lg md:text-xl text-slate-600 font-medium max-w-2xl mx-auto leading-relaxed text-balance">
+            Field notes for ASHA workers. Speak in Malayalam, get a structured health record.
+          </p>
+          <div className="pt-4">
+            <Link
+              href="/record"
+              className="inline-flex items-center justify-center px-8 py-4 bg-teal-600 hover:bg-teal-700 text-white rounded-full text-base font-bold shadow-lg shadow-teal-600/20 active:scale-98 transition-all hover:-translate-y-0.5"
+            >
+              Open app
+            </Link>
+          </div>
+        </div>
+
+        {/* About Strip Section */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 border-t border-slate-200/60 pt-12 md:pt-16">
+          {/* Item 1 */}
+          <div className="flex flex-col items-center text-center p-6 bg-white border border-slate-100/80 shadow-sm rounded-2xl">
+            <div className="p-3 rounded-2xl bg-teal-50 text-teal-600 mb-4">
+              <Mic className="w-6 h-6" />
+            </div>
+            <h3 className="font-bold text-slate-800 text-lg mb-2">Voice First</h3>
+            <p className="text-slate-600 text-sm leading-relaxed">
+              No typing. Speak your note after every visit. Keep your focus on patients.
+            </p>
+          </div>
+
+          {/* Item 2 */}
+          <div className="flex flex-col items-center text-center p-6 bg-white border border-slate-100/80 shadow-sm rounded-2xl">
+            <div className="p-3 rounded-2xl bg-teal-50 text-teal-600 mb-4">
+              <Languages className="w-6 h-6" />
+            </div>
+            <h3 className="font-bold text-slate-800 text-lg mb-2">Malayalam</h3>
+            <p className="text-slate-600 text-sm leading-relaxed">
+              Built for the language you already use. Speak naturally in your native tongue.
+            </p>
+          </div>
+
+          {/* Item 3 */}
+          <div className="flex flex-col items-center text-center p-6 bg-white border border-slate-100/80 shadow-sm rounded-2xl">
+            <div className="p-3 rounded-2xl bg-teal-50 text-teal-600 mb-4">
+              <ClipboardCheck className="w-6 h-6" />
+            </div>
+            <h3 className="font-bold text-slate-800 text-lg mb-2">Structured</h3>
+            <p className="text-slate-600 text-sm leading-relaxed">
+              Every note flagged, organised, and ready. Instantly mapped to clear health records.
+            </p>
+          </div>
         </div>
       </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+
+      {/* Footer */}
+      <footer className="border-t border-slate-100 bg-white py-6 mt-12">
+        <div className="max-w-5xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between text-xs text-slate-400 font-medium">
+          <p>© {new Date().getFullYear()} Sahaya Health Assistant. Kerala Health Initiatives.</p>
+          <p className="mt-2 md:mt-0">Powered by Gemini 1.5 Flash</p>
+        </div>
       </footer>
     </div>
   );
